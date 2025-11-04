@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPAM e-MAIL CLASSIFICATION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            background-color: #0f0f0f; 
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh; 
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="">
+    <div class="pt-12 pl-16 pr-16 w-full text-white"> 
+        
+        <div class="text-left mb-6">
+            <h1 class="text-4xl font-extrabold tracking-widest uppercase whitespace-nowrap">
+                SPAM E-MAIL CLASSIFICATION
+            </h1>
+        </div>
+        
+        <div class="text-left mb-8">
+            <p class="text-xl font-semibold">
+                Built with Python 
+            </p>
+        </div>
+        
+        <div class="mb-10 p-4 border-l-4 border-indigo-500 bg-gray-900/50 rounded-lg shadow-lg">
+            <p class="text-sm text-gray-300 leading-relaxed">
+                The Email/SMS Spam Classifier uses machine learning techniques, particularly the **Multinomial Naive Bayes algorithm**, to distinguish between spam and legitimate messages. It works by analyzing the frequency of words (features) in a dataset of labeled messages and learning which words are more likely to appear in spam versus non-spam messages. During training, the classifier calculates the likelihood of each word occurring in spam and non-spam messages, updating its model as more labeled data is provided. When a new email or SMS arrives, the classifier computes the posterior probability of it being spam using **Bayes’ theorem**, considering the contributions of all words in the message. If the resulting probability exceeds a certain threshold, the message is classified as spam. This approach allows for personalized spam filtering, adapting to the unique messaging patterns of individual users while maintaining a low rate of false positives.
+            </p>
+        </div>
+        
+        <div class="text-left mb-4">
+            <p class="text-gray-300">
+                Enter Your Message to classify
+            </p>
+        </div>
+        
+        <form method="POST" class="space-y-6">
+            <div class="relative w-full">
+                <textarea 
+                    name="message" 
+                    rows="2"  
+                    class="w-full border-2 border-red-600 rounded-md p-4 pr-36 bg-[#1a1a1a] text-white text-lg focus:outline-none focus:ring-2 focus:ring-red-500 resize-none placeholder-gray-500"
+                    style="box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);" 
+                >{{ user_input }}</textarea>
+            </div>
+            
+            <button 
+                type="submit" 
+                class="bg-gray-700 text-white py-2 px-6 rounded-md font-semibold hover:bg-gray-600 transition duration-200"
+            >
+                Predict
+            </button>
+        </form>
+
+        {% if prediction %}
+        <div class="mt-6 fade-in">
+            {% if 'Spam' in prediction %}
+                <div class="bg-red-900/80 p-5 rounded-md text-red-100 font-bold text-3xl uppercase tracking-wider shadow-inner">
+                    {{ prediction }}
+                </div>
+            {% elif 'Safe' in prediction or 'Ham' in prediction %}
+                <div class="bg-green-900/80 p-5 rounded-md text-green-100 font-bold text-3xl uppercase tracking-wider shadow-inner">
+                    HAM (Safe)
+                </div>
+            {% else %}
+                <div class="bg-yellow-900/80 p-5 rounded-md text-yellow-100 font-bold text-xl uppercase tracking-wider shadow-inner">
+                    {{ prediction }}
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
